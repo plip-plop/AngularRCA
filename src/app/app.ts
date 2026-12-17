@@ -1,7 +1,11 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ProductCard } from './components/product-card/product-card';
 import { Product } from './components/product-card/product';
 import { Menu } from './components/menu/menu';
+import { CatalogService } from './services/catalog-service';
+import { BasketService } from './services/basket-service';
+import { BasketItem } from './services/basket-item';
+import { APP_TITLE } from './app.token';
 
 @Component({
   imports: [ProductCard, Menu],
@@ -10,53 +14,32 @@ import { Menu } from './components/menu/menu';
   templateUrl: './app.html',
 })
 export class App {
+  #catalogService = inject(CatalogService);
+  #basketService = inject(BasketService);
   isHovered = false;
   total = signal<number>(0);
-  products = signal<Product[]>([
-    {
-      id: 'welsch',
-      title: 'Coding the welsch',
-      description: 'Tee-shirt col rond - Homme',
-      photo: '/assets/coding-the-welsch.jpg',
-      price: 2000,
-      stock: 2,
-    },
-    {
-      id: 'world',
-      title: 'Coding the world',
-      description: 'Tee-shirt col rond - Homme',
-      photo: '/assets/coding-the-world.jpg',
-      price: 18,
-      stock: 1,
-    },
-    {
-      id: 'vador',
-      title: 'Duck Vador',
-      description: 'Tee-shirt col rond - Femme',
-      photo: '/assets/coding-the-stars.jpg',
-      price: 21,
-      stock: 2,
-    },
-    {
-      id: 'snow',
-      title: 'Coding the snow',
-      description: 'Tee-shirt col rond - Femme',
-      photo: '/assets/coding-the-snow.jpg',
-      price: 19,
-      stock: 2,
-    },
-  ]);
-  // this.products.some(({stock}) => stock > 0);
-  hasProductInStock = computed<boolean>(() => this.products().some((produit) => produit.stock > 0));
-
+  products = this.#catalogService.products;
+  hasProductInStock = this.#catalogService.hasProductInStock;
+  appTitle = inject(APP_TITLE);
+  
   toggleIsHovered() {
     this.isHovered = !this.isHovered;
   }
 
-  handleAddToBasket(produit: Product) {
-    this.total.update((total) => total + produit.price);
-    this.products.update((produits) =>
-      produits.map((p) => (p.id === produit.id ? { ...p, stock: p.stock - 1 } : p))
-    );
+  // handleAddToBasket(produit: Product) {
+  //   this.total.update((total) => total + produit.price);
+  //   this.#catalogService.decreaseStock(produit.id);
+  //   const itemAdded: BasketItem = {
+  //     id: produit.id,
+  //     price: produit.price,
+  //     title: produit.title,
+  //   };
+  //   this.#basketService.addItem(itemAdded);
+  // }
+
+  handleAddToBasket({ id, price, title }: Product) {
+    this.total.update((total) => total + price);
+    this.#catalogService.decreaseStock(id);
+    this.#basketService.addItem({ id, price, title });
   }
 }

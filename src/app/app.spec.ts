@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { App } from './app';
 import { By } from '@angular/platform-browser';
+import { App } from './app';
 import { ProductCard } from './components/product-card/product-card';
 
 describe('App', () => {
@@ -14,6 +14,7 @@ describe('App', () => {
 
     fixture = TestBed.createComponent(App);
     component = fixture.componentInstance;
+    fixture.detectChanges();
   });
 
   it('should create the app', () => {
@@ -22,6 +23,7 @@ describe('App', () => {
 
   it('It should display the products', async () => {
     const products = fixture.debugElement.queryAll(By.directive(ProductCard));
+
     expect(products).toHaveLength(4);
   });
 });
