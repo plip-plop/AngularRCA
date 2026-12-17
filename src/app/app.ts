@@ -12,7 +12,7 @@ import { Menu } from './components/menu/menu';
 export class App {
   isHovered = false;
   total = 0;
-  products = [
+  products: Product[] = [
     {
       id: 'welsch',
       title: 'Coding the welsch',
@@ -51,8 +51,13 @@ export class App {
     this.isHovered = !this.isHovered;
   }
 
-  handleAddToBasket(produit : Product) {
+  handleAddToBasket(produit: Product) {
     this.total += produit.price;
     produit.stock--;
+  }
+
+  get hasProductInStock(): boolean {
+    // return this.products.some(({stock}) => stock > 0);
+    return this.products.some((produit) => produit.stock > 0);
   }
 }
