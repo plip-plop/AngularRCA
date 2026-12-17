@@ -1,14 +1,14 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { ProductCard } from './components/product-card/product-card';
-import { Product } from './components/product-card/product';
-import { Menu } from './components/menu/menu';
-import { CatalogService } from './services/catalog-service';
-import { BasketService } from './services/basket-service';
-import { BasketItem } from './services/basket-item';
+import { CurrencyPipe } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
 import { APP_TITLE } from './app.token';
+import { Menu } from './components/menu/menu';
+import { Product } from './components/product-card/product';
+import { ProductCard } from './components/product-card/product-card';
+import { BasketService } from './services/basket-service';
+import { CatalogService } from './services/catalog-service';
 
 @Component({
-  imports: [ProductCard, Menu],
+  imports: [ProductCard, Menu, CurrencyPipe],
   selector: 'app-plop',
   styleUrl: './app.css',
   templateUrl: './app.html',
