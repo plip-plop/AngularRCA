@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { APP_TITLE } from './app.token';
 import { Menu } from './components/menu/menu';
 import { Product } from './components/product-card/product';
@@ -12,8 +12,9 @@ import { CatalogService } from './services/catalog-service';
   selector: 'app-plop',
   styleUrl: './app.css',
   templateUrl: './app.html',
+  providers: [{ provide: APP_TITLE, useValue: 'HelloWorld' }],
 })
-export class App {
+export class App implements OnInit {
   #catalogService = inject(CatalogService);
   #basketService = inject(BasketService);
   isHovered = false;
@@ -21,21 +22,14 @@ export class App {
   products = this.#catalogService.products;
   hasProductInStock = this.#catalogService.hasProductInStock;
   appTitle = inject(APP_TITLE);
-  
+
+  ngOnInit(): void {
+    this.#catalogService.fetchProducts().subscribe();
+  }
+
   toggleIsHovered() {
     this.isHovered = !this.isHovered;
   }
-
-  // handleAddToBasket(produit: Product) {
-  //   this.total.update((total) => total + produit.price);
-  //   this.#catalogService.decreaseStock(produit.id);
-  //   const itemAdded: BasketItem = {
-  //     id: produit.id,
-  //     price: produit.price,
-  //     title: produit.title,
-  //   };
-  //   this.#basketService.addItem(itemAdded);
-  // }
 
   handleAddToBasket({ id, price, title }: Product) {
     this.total.update((total) => total + price);
