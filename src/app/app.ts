@@ -25,15 +25,16 @@ export class App implements OnInit {
 
   ngOnInit(): void {
     this.#catalogService.fetchProducts().subscribe();
+    this.#basketService.fetchBasket().subscribe();
   }
 
   toggleIsHovered() {
     this.isHovered = !this.isHovered;
   }
 
-  handleAddToBasket({ id, price, title }: Product) {
+  handleAddToBasket({ id, price }: Product) {
     this.total.update((total) => total + price);
     this.#catalogService.decreaseStock(id);
-    this.#basketService.addItem({ id, price, title });
+    this.#basketService.addItem(id).subscribe();
   }
 }
