@@ -3,9 +3,10 @@ import { BasketService } from '../../services/basket-service';
 import { BasketItem } from '../../services/basket-item';
 import { tap } from 'rxjs';
 import { JsonPipe } from '@angular/common';
+import { CheckoutForm } from '../checkout-form/checkout-form';
 
 @Component({
-  imports: [JsonPipe],
+  imports: [JsonPipe, CheckoutForm],
   selector: 'app-basket',
   styleUrl: './basket.css',
   templateUrl: './basket.html',
